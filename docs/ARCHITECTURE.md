@@ -29,8 +29,7 @@ flowchart TD
 
     UI --> Logic
     Logic --> State
-    State -->|save| DB
-    DB -->|load| State
+    State <-->|save and load| DB
     DB -.->|sync when online| Cloud
 ```
 
