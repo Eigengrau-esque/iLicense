@@ -25,15 +25,17 @@ flowchart TD
         State["PlayerProfile<br/>in-memory player state"]
         DB[("SQLite<br/>local database")]
     end
-    Cloud[("Firebase<br/>per-player sync")]
+    Cloud[("Firebase<br/>per-student data")]
+    Dash["Instructor dashboard<br/>web app"]
 
     UI --> Logic
     Logic --> State
     State <-->|save and load| DB
     DB -.->|sync when online| Cloud
+    Cloud --> Dash
 ```
 
-Gameplay reads and writes only the local layer. Cloud sync is optional and never blocks play.
+Gameplay reads and writes only the local layer. Cloud sync runs in the background whenever a connection is available, including during play, and never blocks the game.
 
 ---
 
@@ -65,7 +67,17 @@ Three rules keep it reliable:
 
 ### Cloud sync (Firebase)
 
-Firebase provides account authentication and per-player data for instructor monitoring. Because SQLite is always written first, the game behaves the same with or without a connection.
+Firebase handles account authentication and stores per-student data for instructor monitoring. SQLite is always written first, so the game behaves the same with or without a connection.
+
+- **Keyed by account.** Cloud records are stored under each student's Firebase user ID, for example a profile record and a telemetry stream per student.
+- **Telemetry outbox.** Gameplay events are written to a local queue table. Each event carries a unique key, so a retry after a dropped connection never creates a duplicate.
+- **Background push.** When the device is online, queued events and profile updates are pushed while the game runs. When it is offline, they wait in the queue.
+- **Ownership rules.** Database security rules let a student write only to their own records. Administrative flags, such as disabling an account, can be set only by an administrator.
+- **Clean installs.** Android backup is disabled, so a fresh install cannot restore a stale local database.
+
+### Instructor dashboard
+
+A web dashboard reads the synced data so instructors can monitor performance without touching the mobile app. It provides real-time student progress and telemetry analytics, and account management such as revoking access. It is a separate web application and does not modify game content.
 
 ---
 
@@ -130,8 +142,9 @@ Lessons and quizzes are defined as ScriptableObjects (`LessonDataSO`, `QuizDataS
 
 1. The player acts in the game.
 2. `PlayerProfile` updates in memory and writes to SQLite.
-3. If a connection exists, the same data is synced to Firebase.
-4. If not, the game continues normally and syncs later.
+3. Telemetry events are added to the local outbox queue.
+4. If a connection exists, queued data is pushed to Firebase in the background and appears on the instructor dashboard.
+5. If not, the game continues normally and the queue is sent later.
 
 A save toast and a resume screen confirm saved progress to the player.
 

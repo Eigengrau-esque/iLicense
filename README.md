@@ -74,7 +74,12 @@ It is built to work **fully offline**, so learners with unreliable internet can 
 
 **Offline-first data**
 - All progress stored locally in SQLite
-- Per-player data synced to Firebase when a connection is available
+- Per-player data and gameplay telemetry queued on the device and pushed to Firebase whenever a connection is available, including while the game is running
+
+**Instructor dashboard**
+- A web dashboard for instructors to monitor student progress, performance, and engagement in real time
+- Account management controls, including revoking access
+- Data is keyed per student account, with security rules so each player can only write their own records
 
 ---
 
@@ -86,7 +91,8 @@ It is built to work **fully offline**, so learners with unreliable internet can 
 | Language | C# |
 | Platform | Android 8.0+ (2 GB RAM minimum) |
 | Local storage | SQLite (sqlite-net) |
-| Cloud sync | Firebase |
+| Cloud sync | Firebase Authentication and Realtime Database |
+| Instructor dashboard | Web app hosted on Firebase Hosting |
 | Dialogue | Yarn Spinner |
 | Camera | Cinemachine |
 | UI | Unity UI (uGUI) with TextMeshPro |
@@ -111,7 +117,11 @@ It is built to work **fully offline**, so learners with unreliable internet can 
               syncs when online
                          |
             +------------v-------------+
-            |  Firebase                |   instructor monitoring
+            |  Firebase (per student)  |
+            +------------+-------------+
+                         |
+            +------------v-------------+
+            |  Instructor dashboard    |   web, real time
             +--------------------------+
 ```
 
@@ -140,6 +150,7 @@ A few of the problems solved while building this project. Details are in [`docs/
 | Study Hub, Practical Driving Course, maturity cutscene | Built |
 | Non-Professional License (written exam, practical exam, issuance) | Built |
 | Ending cutscenes | Built |
+| Instructor web dashboard and cloud sync | Built |
 | Pilot testing at SLSU–Lucban | Part of the study |
 
 ---
@@ -178,6 +189,10 @@ Southern Luzon State University – Lucban, College of Industrial Technology
 - **Adrian B. Almacen**
 - **John Felix A. Sante**
 - **James Ryan U. Villamor**
+
+**Adviser:** Reynaldo V. Danganan, MIT
+**Co-Adviser:** Giles A. Dela Rosa, LPT
+**Client and subject matter expert:** Prof. John Michael Fulguerinas, BindTech Automotive Technology program
 
 ---
 
