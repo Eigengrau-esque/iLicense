@@ -77,7 +77,8 @@ It is built to work **fully offline**, so learners with unreliable internet can 
 - Per-player data and gameplay telemetry queued on the device and pushed to Firebase whenever a connection is available, including while the game is running
 
 **Instructor dashboard**
-- A web dashboard for instructors to monitor student progress, performance, and engagement in real time
+- A web dashboard for instructors to monitor student progress, performance, and engagement in real time: [ilicense.web.app](https://ilicense.web.app/)
+- Access is limited to authorized instructor accounts. It is not a public demo, and no student data or credentials appear in this repository
 - Account management controls, including revoking access
 - Data is keyed per student account, with security rules so each player can only write their own records
 
