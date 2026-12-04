@@ -9,7 +9,11 @@
 ![Firebase](https://img.shields.io/badge/Firebase-sync-FFCA28?logo=firebase&logoColor=black)
 
 <p align="center">
-  <img src="docs/images/05-overworld.jpg" alt="iLicense overworld" width="85%">
+  <a href="https://youtu.be/6nkJ9uId-vk">
+    <img src="https://img.youtube.com/vi/6nkJ9uId-vk/hqdefault.jpg" alt="Watch the iLicense trailer on YouTube" width="85%">
+  </a>
+  <br>
+  <b><a href="https://youtu.be/6nkJ9uId-vk">Watch the trailer</a></b>
 </p>
 
 > **Internal codename:** Game_Gulong
@@ -156,13 +160,11 @@ A few of the problems solved while building this project. Details are in [`docs/
 
 ---
 
-## Install
+## Availability
 
-An APK for Android 8.0 or higher will be published under **[Releases](../../releases)**.
+iLicense is a university capstone project that is being turned over to Southern Luzon State University. For that reason, the game is **not distributed publicly**. During the pilot evaluation, it was installed directly on Android 8.0+ devices as an APK by the research team.
 
-1. Download the APK on your Android device.
-2. Allow installation from unknown sources if prompted.
-3. Open iLicense and create an account, or continue as a guest.
+This repository documents the design, architecture, and engineering behind the game. For a demonstration, reach out through my GitHub profile.
 
 ---
 
@@ -202,4 +204,4 @@ Southern Luzon State University – Lucban, College of Industrial Technology
 - Licensing content is based on Land Transportation Office public learning materials and was verified by the BindTech Automotive Technology program's professor, who served as the project client.
 - Third-party 3D assets and packages remain the property of their respective authors and are not redistributed in this repository.
 
-© 2026 Adrian B. Almacen, John Felix A. Sante, and James Ryan U. Villamor. All rights reserved. The contents of this repository may not be reused without permission.
+Developed as a capstone project at Southern Luzon State University – Lucban. All rights reserved. Ownership and reuse of the project are subject to university policy, and the contents of this repository may not be reused without permission.
